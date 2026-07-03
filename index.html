@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow">
 <title>グレーステラ3店舗 Google集客 テコ入れレポート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,7 @@
    ===================================================================== */
 :root{
   font-size:16px;
-  color-scheme:light dark;
+  color-scheme:light;
   --bg:#ffffff; --surface:#f5faf7; --surface2:#eaf3ee; --border:#d6e3db;
   --fg:#1a1a1a; --fg-muted:#5a6b62;
   --accent:#2e6b4f; --accent-strong:#16311f; --on-accent:#ffffff;
@@ -29,18 +29,7 @@
   --emph:#ffe9a8;
   --p-high:#c0392b; --p-mid:#c07a00; --p-low:#2f8a5f;
 }
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#121212; --surface:#1b211e; --surface2:#1f2a24; --border:#33413a;
-    --fg:#e6e6e6; --fg-muted:#a7b3ac;
-    --accent:#4f9d78; --accent-strong:#cfe9db; --on-accent:#0e1a14;
-    --link:#7ab0ff;
-    --warn-bg:#2a1c17; --warn-border:#5c3324; --warn-fg:#f0a58c;
-    --key-bg:#2a2716; --key-border:#5c5327;
-    --emph:#5a4a12;
-    --p-high:#e05a4c; --p-mid:#d99416; --p-low:#43a476;
-  }
-}
+/* ライト表示に固定（閲覧者のOS設定がダークでも常に明るく表示する） */
 *{box-sizing:border-box;}
 html{font-size:clamp(1rem,0.94rem+0.3vw,1.125rem);}
 body{
