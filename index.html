@@ -10,36 +10,57 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* PHANTOM LEGION Web レポート テンプレート v2（2026-07・ライト固定・実務者向け圧縮版）
+/* PHANTOM LEGION Web レポート テンプレート v3（ダッシュボード型・左メニュー固定・ライト固定）
    設計根拠：W3C WCAG2.2 / デジタル庁 / Google web.dev。本文16px・行間1.75・
-   カラム最大48em・コントラストAA以上・レスポンシブ・図表中心。 */
+   本文カラム最大46em・コントラストAA以上・レスポンシブ・図表中心。 */
 :root{
   font-size:16px; color-scheme:light;
-  --bg:#ffffff; --surface:#f5faf7; --surface2:#eaf3ee; --border:#d6e3db;
+  --bg:#ffffff; --surface:#f3f8f5; --surface2:#e7f1eb; --border:#d6e3db;
   --fg:#1a1a1a; --fg-muted:#5a6b62;
   --accent:#2e6b4f; --accent-strong:#16311f; --on-accent:#fff; --link:#1558b0;
   --warn-bg:#fff5f2; --warn-border:#f0c4b6; --warn-fg:#b23c17;
   --key-bg:#fffbe6; --key-border:#eadf9a; --emph:#ffe9a8;
   --p-high:#c0392b; --p-mid:#c07a00; --p-low:#2f8a5f;
+  --side:264px;
 }
 *{box-sizing:border-box;}
 html{font-size:clamp(1rem,0.94rem+0.3vw,1.125rem);}
 body{margin:0;background:var(--bg);color:var(--fg);
   font-family:"Noto Sans JP","Hiragino Sans","BIZ UDPGothic","Yu Gothic",Meiryo,sans-serif;
   line-height:1.75;letter-spacing:.02em;word-break:normal;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;}
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:50;transition:width .1s linear;}
-.article{max-width:48em;margin-inline:auto;padding:clamp(1em,3vw,1.9em) clamp(.9em,4vw,1.5em) 3em;}
-.cover{padding:.6em 0 1em;border-bottom:3px solid var(--accent);margin-bottom:1.2em;}
-.cover .kicker{color:var(--accent);font-weight:700;letter-spacing:.06em;font-size:.8rem;}
-.cover h1{font-size:clamp(1.55rem,1.2rem+1.8vw,2.05rem);line-height:1.3;color:var(--accent-strong);margin:.3em 0 .25em;}
-.cover .meta{color:var(--fg-muted);font-size:.8rem;margin-top:.5em;line-height:1.7;}
-h2{font-size:clamp(1.25rem,1.05rem+.9vw,1.5rem);line-height:1.35;color:var(--accent-strong);
-   margin:1.9em 0 .55em;padding:.35em .7em;background:var(--surface2);border-left:6px solid var(--accent);border-radius:4px;}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60;transition:width .1s linear;}
+
+/* ===== レイアウト（2カラム） ===== */
+.layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);max-width:1180px;margin-inline:auto;}
+aside.side{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;
+  padding:1.5em 1.25em;background:var(--surface);border-right:1px solid var(--border);}
+.side .kicker{color:var(--accent);font-weight:700;letter-spacing:.05em;font-size:.72rem;line-height:1.5;}
+.side h1{font-size:1.18rem;line-height:1.4;color:var(--accent-strong);margin:.5em 0 .4em;}
+.side .meta{color:var(--fg-muted);font-size:.74rem;line-height:1.65;margin-bottom:1em;}
+nav.toc ol{list-style:none;margin:.4em 0 0;padding:0;counter-reset:s;}
+nav.toc li{margin:.15em 0;}
+nav.toc a{display:block;padding:.4em .55em;border-radius:7px;color:var(--fg);text-decoration:none;font-size:.86rem;line-height:1.4;}
+nav.toc a:hover{background:var(--surface2);}
+nav.toc a.active{background:var(--surface2);color:var(--accent-strong);font-weight:700;box-shadow:inset 3px 0 var(--accent);}
+.side .sidenote{margin-top:1.2em;padding-top:.9em;border-top:1px solid var(--border);color:var(--fg-muted);font-size:.72rem;line-height:1.6;}
+
+main.content{padding:1.7em clamp(1em,3.2vw,2.6em) 3.5em;min-width:0;}
+.inner{max-width:46em;}
+
+/* ===== 見出し・本文 ===== */
+h2{font-size:clamp(1.2rem,1.02rem+.85vw,1.45rem);line-height:1.35;color:var(--accent-strong);
+   margin:2em 0 .6em;padding-bottom:.35em;border-bottom:2px solid var(--surface2);scroll-margin-top:1em;
+   display:flex;align-items:center;gap:.5em;}
+h2 .no{flex:0 0 auto;width:1.7em;height:1.7em;border-radius:50%;background:var(--accent);color:var(--on-accent);
+   font-size:.8rem;display:inline-flex;align-items:center;justify-content:center;}
+h2:first-of-type{margin-top:.2em;}
 p{margin:0 0 .8em;}
 ul{margin:.3em 0 .8em;padding-left:1.4em;} li{margin:.28em 0;}
 strong,b{font-weight:700;} a{color:var(--link);}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-.tldr{background:var(--key-bg);border:1px solid var(--key-border);border-radius:10px;padding:.9em 1.1em;margin:0 0 .4em;font-size:1.02rem;}
+
+/* ===== 部品 ===== */
+.tldr{background:var(--key-bg);border:1px solid var(--key-border);border-radius:10px;padding:1em 1.15em;margin:.2em 0 .4em;font-size:1.02rem;}
 .tldr b{color:var(--accent-strong);}
 .note{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.8em 1em;margin:.9em 0;}
 .warn{background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:8px;padding:.8em 1em;margin:.9em 0;}
@@ -48,7 +69,6 @@ strong,b{font-weight:700;} a{color:var(--link);}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;margin:.8em 0;}
 .cards>div{background:var(--surface2);border-radius:8px;padding:.85em .95em;}
 .cards .n{display:block;font-weight:700;color:var(--accent);font-size:1.02rem;margin-bottom:.25em;}
-@media(max-width:620px){.cards{grid-template-columns:1fr;}}
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.8em 0;}
 table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:30em;}
 th,td{border:1px solid var(--border);padding:.5em .65em;vertical-align:top;text-align:left;}
@@ -57,102 +77,149 @@ tr:nth-child(even) td{background:var(--surface);}
 .grp td{background:var(--surface2)!important;font-weight:700;color:var(--accent-strong);}
 .pill{display:inline-block;font-size:.7rem;font-weight:700;padding:.1em .55em;border-radius:11px;color:#fff;white-space:nowrap;}
 .p-high{background:var(--p-high);} .p-mid{background:var(--p-mid);} .p-low{background:var(--p-low);}
-.foot{color:var(--fg-muted);font-size:.8rem;line-height:1.7;margin-top:1.4em;border-top:1px solid var(--border);padding-top:.8em;}
-@media print{#progress{display:none;}.article{max-width:none;}h2{background:none;}}
+.foot{color:var(--fg-muted);font-size:.8rem;line-height:1.7;margin-top:1.6em;border-top:1px solid var(--border);padding-top:.9em;}
+
+/* ===== レスポンシブ（スマホ／タブレット：1カラム） ===== */
+@media(max-width:860px){
+  .layout{grid-template-columns:1fr;max-width:none;}
+  aside.side{position:static;height:auto;overflow:visible;border-right:none;border-bottom:1px solid var(--border);}
+  nav.toc ol{display:flex;flex-wrap:wrap;gap:.3em;}
+  nav.toc a{font-size:.8rem;padding:.3em .6em;background:var(--surface2);}
+  nav.toc a.active{box-shadow:none;}
+  .side .sidenote{display:none;}
+  main.content{padding:1.3em clamp(.9em,4vw,1.4em) 3em;}
+}
+@media(max-width:620px){.cards{grid-template-columns:1fr;}}
+@media print{#progress{display:none;}aside.side{display:none;}.layout{display:block;}.inner{max-width:none;}}
 </style>
 </head>
 <body>
 <div id="progress"></div>
-<main class="article">
+<div class="layout">
 
-  <header class="cover">
+  <aside class="side">
     <div class="kicker">GRACE TERRA ／ Google集客 テコ入れレポート</div>
     <h1>「AIで店が選ばれる時代」への打ち手</h1>
-    <div class="meta">2026年7月2日 ／ 対象：茶寮 楽書院・TERRAS 本店・TERRAS 2nd の集客担当・運営責任者・代表</div>
-  </header>
+    <div class="meta">2026年7月2日<br>対象：茶寮 楽書院・TERRAS 本店・TERRAS 2nd の集客担当／運営責任者／代表</div>
+    <nav class="toc" aria-label="目次">
+      <ol>
+        <li><a href="#s1">いま起きている変化 → 店への影響</a></li>
+        <li><a href="#s2">打ち手は3本柱</a></li>
+        <li><a href="#s3">3店舗の現況</a></li>
+        <li><a href="#s4">実行チェックリスト</a></li>
+        <li><a href="#s5">口コミの新ルール</a></li>
+        <li><a href="#s6">費用・進め方</a></li>
+        <li><a href="#s7">代表への確認</a></li>
+      </ol>
+    </nav>
+    <div class="sidenote">リンクを知る人のみ閲覧（検索非掲載）。PC・スマホ対応。</div>
+  </aside>
 
-  <div class="tldr">
-    <b>結論：</b>AIがマップ/検索で店を選ぶ時代へ。勝つ店は
-    <b>①情報が正確・充実／②更新が新しい／③口コミが濃い</b>の3つ。すぐ消えはしないが、やる店とやらない店の差は開く。
-    <span class="emph">まず「営業時間の統一・毎週写真・口コミ全返信」から。</span>
-  </div>
+  <main class="content">
+   <div class="inner">
 
-  <h2>1. いま起きている変化 → 店への影響</h2>
-  <div class="table-scroll">
-  <table>
-    <tr><th style="width:47%">変化</th><th>店への影響</th></tr>
-    <tr><td>マップ/検索の店選びが<b>AI化</b>（海外先行・日本も順次）</td><td>情報が薄い店は<b>AIの紹介に出ない</b></td></tr>
-    <tr><td>評価軸が<b>「今の関与度」</b>重視（更新・クリック・口コミ鮮度）</td><td>放置プロフィールは<b>順位・表示が落ちる</b>（1か月放置で顕著）</td></tr>
-    <tr><td>口コミは星でなく<b>本文の中身</b>をAIが読む</td><td>「静か」「◯◯が旨い」等<b>具体的な口コミが多い店が指名される</b></td></tr>
-    <tr><td>予約まで<b>AIが代行</b>（海外で開始）</td><td>ネット予約がある店が<b>最後の一歩を取る</b></td></tr>
-  </table>
-  </div>
-  <p class="note"><b>考え方：</b>主戦場は今も<b>マップ上位3枠</b>（近接性＋プロフィール充実度）。AI・予約は<b>先回りの上積み</b>で、GBPを整える一手が両方に効く。<b>AIに全振りは不要。</b></p>
+    <div class="tldr">
+      <b>結論：</b>AIがマップ/検索で店を選ぶ時代へ。勝つ店は
+      <b>①情報が正確・充実／②更新が新しい／③口コミが濃い</b>の3つ。すぐ消えはしないが、やる店とやらない店の差は開く。
+      <span class="emph">まず「営業時間の統一・毎週写真・口コミ全返信」から。</span>
+    </div>
 
-  <h2>2. 打ち手は3本柱</h2>
-  <div class="cards">
-    <div><span class="n">① 情報を揃える</span>NAP・営業時間・カテゴリ・属性・メニューを全チャネルで<b>正確に・統一</b>。</div>
-    <div><span class="n">② 鮮度を保つ</span><b>写真を毎週追加</b>・投稿・口コミ全返信で「動いている店」に。</div>
-    <div><span class="n">③ 口コミを濃く</span>星より<b>中身</b>。何が良かったかを具体的に書いてもらう（規約厳守）。</div>
-  </div>
+    <h2 id="s1"><span class="no">1</span>いま起きている変化 → 店への影響</h2>
+    <div class="table-scroll">
+    <table>
+      <tr><th style="width:47%">変化</th><th>店への影響</th></tr>
+      <tr><td>マップ/検索の店選びが<b>AI化</b>（海外先行・日本も順次）</td><td>情報が薄い店は<b>AIの紹介に出ない</b></td></tr>
+      <tr><td>評価軸が<b>「今の関与度」</b>重視（更新・クリック・口コミ鮮度）</td><td>放置プロフィールは<b>順位・表示が落ちる</b>（1か月放置で顕著）</td></tr>
+      <tr><td>口コミは星でなく<b>本文の中身</b>をAIが読む</td><td>「静か」「◯◯が旨い」等<b>具体的な口コミが多い店が指名される</b></td></tr>
+      <tr><td>予約まで<b>AIが代行</b>（海外で開始）</td><td>ネット予約がある店が<b>最後の一歩を取る</b></td></tr>
+    </table>
+    </div>
+    <p class="note"><b>考え方：</b>主戦場は今も<b>マップ上位3枠</b>（近接性＋プロフィール充実度）。AI・予約は<b>先回りの上積み</b>で、GBPを整える一手が両方に効く。<b>AIに全振りは不要。</b></p>
 
-  <h2>3. 3店舗の現況（公開情報からの一次チェック）</h2>
-  <div class="warn"><b>最優先＝営業時間の統一。</b>各サイト（Google・食べログ・ホットペッパー・ふるさと納税ページ等）で<b>営業時間の表記にゆれ</b>が見られた。AIは情報の整合性を信頼度に使うため、まず全チャネルで揃える。正確な数値は<b>GBPインサイト</b>で確定。</div>
-  <div class="table-scroll">
-  <table>
-    <tr><th style="width:24%">店舗</th><th>今わかっていること</th><th style="width:28%">最優先</th></tr>
-    <tr><td><b>① 茶寮 楽書院</b></td><td>予約導線あり・評判良好</td><td>口コミ数／属性・メニューの充実</td></tr>
-    <tr><td><b>② TERRAS 本店</b></td><td>評判良好・<b>営業時間の表記ゆれ</b></td><td>営業時間の統一／写真更新</td></tr>
-    <tr><td><b>③ TERRAS 2nd</b></td><td>好評・<b>営業時間の表記ゆれ</b></td><td>営業時間の統一／更新頻度</td></tr>
-  </table>
-  </div>
+    <h2 id="s2"><span class="no">2</span>打ち手は3本柱</h2>
+    <div class="cards">
+      <div><span class="n">① 情報を揃える</span>NAP・営業時間・カテゴリ・属性・メニューを全チャネルで<b>正確に・統一</b>。</div>
+      <div><span class="n">② 鮮度を保つ</span><b>写真を毎週追加</b>・投稿・口コミ全返信で「動いている店」に。</div>
+      <div><span class="n">③ 口コミを濃く</span>星より<b>中身</b>。何が良かったかを具体的に書いてもらう（規約厳守）。</div>
+    </div>
 
-  <h2>4. 実行チェックリスト</h2>
-  <p>優先度 <span class="pill p-high">高</span> <span class="pill p-mid">中</span> <span class="pill p-low">低</span></p>
-  <div class="table-scroll">
-  <table>
-    <tr><th style="width:52%">やること</th><th style="width:14%">優先</th><th style="width:16%">頻度</th><th>担当</th></tr>
-    <tr class="grp"><td colspan="4">◆ 今すぐ（土台をつくる）</td></tr>
-    <tr><td>営業時間・NAP・電話を<b>全チャネルで統一</b>（ふるさと納税ページ含む）</td><td><span class="pill p-high">高</span></td><td>一度</td><td>本部＋各店</td></tr>
-    <tr><td>カテゴリ最適化（主＋副）</td><td><span class="pill p-high">高</span></td><td>一度</td><td>各店</td></tr>
-    <tr><td>属性を埋める（静か／子連れOK／テイクアウト／Wi-Fi 等）</td><td><span class="pill p-high">高</span></td><td>一度</td><td>各店</td></tr>
-    <tr><td>メニューを写真＋価格で登録</td><td><span class="pill p-mid">中</span></td><td>一度</td><td>各店</td></tr>
-    <tr class="grp"><td colspan="4">◆ 毎週（鮮度を保つ）</td></tr>
-    <tr><td>写真を1〜2枚追加（<b>Instagram運用と兼用可</b>）</td><td><span class="pill p-high">高</span></td><td>毎週</td><td>各店担当</td></tr>
-    <tr><td>投稿（季節・イベント）</td><td><span class="pill p-mid">中</span></td><td>隔週</td><td>各店担当</td></tr>
-    <tr><td>口コミに全返信</td><td><span class="pill p-high">高</span></td><td>随時</td><td>各店</td></tr>
-    <tr class="grp"><td colspan="4">◆ 余力（先回り）</td></tr>
-    <tr><td>自社サイトにメニュー・価格・アクセスを正確に（AIが引用する一次情報）</td><td><span class="pill p-mid">中</span></td><td>一度</td><td>本部</td></tr>
-    <tr><td>ネット予約の導入検討（手数料は要確認）</td><td><span class="pill p-mid">中</span></td><td>検討</td><td>本部</td></tr>
-    <tr><td>インサイト（検索語・通話・ルート）を月次で確認</td><td><span class="pill p-low">低</span></td><td>月次</td><td>本部</td></tr>
-  </table>
-  </div>
+    <h2 id="s3"><span class="no">3</span>3店舗の現況（公開情報からの一次チェック）</h2>
+    <div class="warn"><b>最優先＝営業時間の統一。</b>各サイト（Google・食べログ・ホットペッパー・ふるさと納税ページ等）で<b>営業時間の表記にゆれ</b>が見られた。AIは情報の整合性を信頼度に使うため、まず全チャネルで揃える。正確な数値は<b>GBPインサイト</b>で確定。</div>
+    <div class="table-scroll">
+    <table>
+      <tr><th style="width:24%">店舗</th><th>今わかっていること</th><th style="width:28%">最優先</th></tr>
+      <tr><td><b>① 茶寮 楽書院</b></td><td>予約導線あり・評判良好</td><td>口コミ数／属性・メニューの充実</td></tr>
+      <tr><td><b>② TERRAS 本店</b></td><td>評判良好・<b>営業時間の表記ゆれ</b></td><td>営業時間の統一／写真更新</td></tr>
+      <tr><td><b>③ TERRAS 2nd</b></td><td>好評・<b>営業時間の表記ゆれ</b></td><td>営業時間の統一／更新頻度</td></tr>
+    </table>
+    </div>
 
-  <h2>5. 口コミの新ルール（2026・違反はペナルティ）</h2>
-  <div class="warn">
-    <b>✕ やってはいけない：</b>店内タブレット等での代筆投稿／スタッフ名を書かせる依頼・従業員ノルマ／割引・特典と引き換えの依頼／低評価者を外す誘導。<br>
-    <b>◯ OK：</b>見返りなしで率直な感想をお願いする。口頭で一言＋テーブルにQR/カードを置き、<b>お客さまが自分のスマホで自由に</b>書く。
-  </div>
+    <h2 id="s4"><span class="no">4</span>実行チェックリスト</h2>
+    <p>優先度 <span class="pill p-high">高</span> <span class="pill p-mid">中</span> <span class="pill p-low">低</span></p>
+    <div class="table-scroll">
+    <table>
+      <tr><th style="width:52%">やること</th><th style="width:14%">優先</th><th style="width:16%">頻度</th><th>担当</th></tr>
+      <tr class="grp"><td colspan="4">◆ 今すぐ（土台をつくる）</td></tr>
+      <tr><td>営業時間・NAP・電話を<b>全チャネルで統一</b>（ふるさと納税ページ含む）</td><td><span class="pill p-high">高</span></td><td>一度</td><td>本部＋各店</td></tr>
+      <tr><td>カテゴリ最適化（主＋副）</td><td><span class="pill p-high">高</span></td><td>一度</td><td>各店</td></tr>
+      <tr><td>属性を埋める（静か／子連れOK／テイクアウト／Wi-Fi 等）</td><td><span class="pill p-high">高</span></td><td>一度</td><td>各店</td></tr>
+      <tr><td>メニューを写真＋価格で登録</td><td><span class="pill p-mid">中</span></td><td>一度</td><td>各店</td></tr>
+      <tr class="grp"><td colspan="4">◆ 毎週（鮮度を保つ）</td></tr>
+      <tr><td>写真を1〜2枚追加（<b>Instagram運用と兼用可</b>）</td><td><span class="pill p-high">高</span></td><td>毎週</td><td>各店担当</td></tr>
+      <tr><td>投稿（季節・イベント）</td><td><span class="pill p-mid">中</span></td><td>隔週</td><td>各店担当</td></tr>
+      <tr><td>口コミに全返信</td><td><span class="pill p-high">高</span></td><td>随時</td><td>各店</td></tr>
+      <tr class="grp"><td colspan="4">◆ 余力（先回り）</td></tr>
+      <tr><td>自社サイトにメニュー・価格・アクセスを正確に（AIが引用する一次情報）</td><td><span class="pill p-mid">中</span></td><td>一度</td><td>本部</td></tr>
+      <tr><td>ネット予約の導入検討（手数料は要確認）</td><td><span class="pill p-mid">中</span></td><td>検討</td><td>本部</td></tr>
+      <tr><td>インサイト（検索語・通話・ルート）を月次で確認</td><td><span class="pill p-low">低</span></td><td>月次</td><td>本部</td></tr>
+    </table>
+    </div>
 
-  <h2>6. 費用・進め方</h2>
-  <div class="note">
-    <b>費用：</b>①〜③はGBPの無料機能で<b>追加費用ゼロ</b>。金銭が発生しうるのは<b>ネット予約のみ</b>（別途試算）。<br>
-    <b>工数：</b>写真・投稿・返信で<b>1店あたり週15〜20分・担当1名</b>。<br>
-    <b>続ける仕組み：</b>各店で<b>更新担当を1名固定</b>＋投稿ネタをまとめ撮り＋<b>本部が月1で更新状況をチェック</b>。放置すると逆効果（動きが止まった店に見える）。
-  </div>
+    <h2 id="s5"><span class="no">5</span>口コミの新ルール（2026・違反はペナルティ）</h2>
+    <div class="warn">
+      <b>✕ やってはいけない：</b>店内タブレット等での代筆投稿／スタッフ名を書かせる依頼・従業員ノルマ／割引・特典と引き換えの依頼／低評価者を外す誘導。<br>
+      <b>◯ OK：</b>見返りなしで率直な感想をお願いする。口頭で一言＋テーブルにQR/カードを置き、<b>お客さまが自分のスマホで自由に</b>書く。
+    </div>
 
-  <h2>7. 代表への確認（2点）</h2>
-  <ul>
-    <li><b>GBP編集の担当・権限</b>の整理（各店で誰が触るか）。</li>
-    <li><b>ネット予約導入の可否</b>（費用・手数料を試算のうえ改めて提案）。</li>
-  </ul>
+    <h2 id="s6"><span class="no">6</span>費用・進め方</h2>
+    <div class="note">
+      <b>費用：</b>①〜③はGBPの無料機能で<b>追加費用ゼロ</b>。金銭が発生しうるのは<b>ネット予約のみ</b>（別途試算）。<br>
+      <b>工数：</b>写真・投稿・返信で<b>1店あたり週15〜20分・担当1名</b>。<br>
+      <b>続ける仕組み：</b>各店で<b>更新担当を1名固定</b>＋投稿ネタをまとめ撮り＋<b>本部が月1で更新状況をチェック</b>。放置すると逆効果（動きが止まった店に見える）。
+    </div>
 
-  <p class="foot">
-    参照：Google公式（マップAI「Ask Maps」＝米・印先行、日本は未提供）／Google口コミ規約改定2026／海外ローカル検索専門メディア（Sterling Sky・Whitespark・BrightLocal 他）／国内MEO最新解説。AI経由の集客量・予約サービスの日本対応/手数料は要追加検証。確実な部分から着手する方針。
-  </p>
-</main>
+    <h2 id="s7"><span class="no">7</span>代表への確認（2点）</h2>
+    <ul>
+      <li><b>GBP編集の担当・権限</b>の整理（各店で誰が触るか）。</li>
+      <li><b>ネット予約導入の可否</b>（費用・手数料を試算のうえ改めて提案）。</li>
+    </ul>
+
+    <p class="foot">
+      参照：Google公式（マップAI「Ask Maps」＝米・印先行、日本は未提供）／Google口コミ規約改定2026／海外ローカル検索専門メディア（Sterling Sky・Whitespark・BrightLocal 他）／国内MEO最新解説。AI経由の集客量・予約サービスの日本対応/手数料は要追加検証。確実な部分から着手する方針。
+    </p>
+
+   </div>
+  </main>
+</div>
+
 <script>
-(function(){var b=document.getElementById('progress');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}document.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);u();})();
+(function(){
+  var bar=document.getElementById('progress');
+  function upd(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}
+  document.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+  // スクロールに応じて目次の現在地をハイライト
+  var links={};document.querySelectorAll('nav.toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var secs=document.querySelectorAll('main h2[id]');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){
+        Object.values(links).forEach(function(l){l.classList.remove('active');});
+        if(links[e.target.id])links[e.target.id].classList.add('active');
+      }});
+    },{rootMargin:'-10% 0px -70% 0px',threshold:0});
+    secs.forEach(function(s){io.observe(s);});
+  }
+})();
 </script>
 </body>
 </html>
