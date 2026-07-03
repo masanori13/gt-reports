@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex,nofollow">
+<title>グレーステラ3店舗 Google集客 テコ入れレポート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   PHANTOM LEGION Web レポート テンプレート  v1（2026-07）
+   設計根拠：W3C WCAG2.2 / デジタル庁デザインシステム / Google web.dev / Baymard
+   ・本文16px基準・行間1.75・和文カラム最大42em・コントラストAA(4.5:1)以上
+   ・レスポンシブ(モバイルファースト)・prefers-color-scheme でダーク対応
+   再利用時：--accent 系の色と .cover / 本文だけ差し替えれば別レポートに転用可
+   ===================================================================== */
+:root{
+  font-size:16px;
+  color-scheme:light dark;
+  --bg:#ffffff; --surface:#f5faf7; --surface2:#eaf3ee; --border:#d6e3db;
+  --fg:#1a1a1a; --fg-muted:#5a6b62;
+  --accent:#2e6b4f; --accent-strong:#16311f; --on-accent:#ffffff;
+  --link:#1558b0;
+  --warn-bg:#fff5f2; --warn-border:#f0c4b6; --warn-fg:#b23c17;
+  --key-bg:#fffbe6; --key-border:#eadf9a;
+  --emph:#ffe9a8;
+  --p-high:#c0392b; --p-mid:#c07a00; --p-low:#2f8a5f;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121212; --surface:#1b211e; --surface2:#1f2a24; --border:#33413a;
+    --fg:#e6e6e6; --fg-muted:#a7b3ac;
+    --accent:#4f9d78; --accent-strong:#cfe9db; --on-accent:#0e1a14;
+    --link:#7ab0ff;
+    --warn-bg:#2a1c17; --warn-border:#5c3324; --warn-fg:#f0a58c;
+    --key-bg:#2a2716; --key-border:#5c5327;
+    --emph:#5a4a12;
+    --p-high:#e05a4c; --p-mid:#d99416; --p-low:#43a476;
+  }
+}
+*{box-sizing:border-box;}
+html{font-size:clamp(1rem,0.94rem+0.3vw,1.125rem);}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:"Noto Sans JP","Hiragino Sans","BIZ UDPGothic","Yu Gothic",Meiryo,sans-serif;
+  line-height:1.85; letter-spacing:.02em; font-weight:400;
+  word-break:normal; overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
+}
+/* 読了進捗バー */
+#progress{position:fixed; top:0; left:0; height:3px; width:0;
+  background:var(--accent); z-index:50; transition:width .1s linear;}
+/* 読みやすい本文カラム */
+.article{max-width:46em; margin-inline:auto; padding:clamp(1.1em,3vw,2.2em) clamp(1em,4vw,1.6em) 4em;}
+/* 表紙 */
+.cover{padding:1.4em 0 1.2em; border-bottom:3px solid var(--accent); margin-bottom:1.6em;}
+.cover .kicker{color:var(--accent); font-weight:700; letter-spacing:.08em; font-size:.82rem;}
+.cover h1{font-size:clamp(1.7rem,1.2rem+2.2vw,2.25rem); line-height:1.3; color:var(--accent-strong); margin:.35em 0 .3em;}
+.cover .sub{color:var(--fg); font-weight:500; font-size:1.02rem;}
+.cover .meta{color:var(--fg-muted); font-size:.82rem; margin-top:.8em; line-height:1.7;}
+/* 目次 */
+nav.toc{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1em 1.2em; margin-bottom:2em;}
+nav.toc b{display:block; color:var(--accent-strong); margin-bottom:.5em; font-size:.95rem;}
+nav.toc ol{margin:0; padding-left:1.4em;}
+nav.toc li{margin:.28em 0;}
+nav.toc a{color:var(--link); text-decoration:none;}
+nav.toc a:hover{text-decoration:underline;}
+/* 見出し */
+h2{font-size:clamp(1.35rem,1.1rem+1vw,1.6rem); line-height:1.35; color:var(--accent-strong);
+   margin:2.6em 0 .7em; padding:.4em .7em; background:var(--surface2);
+   border-left:6px solid var(--accent); border-radius:4px; scroll-margin-top:1.2em;}
+h3{font-size:1.18rem; line-height:1.45; color:var(--fg); margin:1.9em 0 .5em;}
+p{margin:0 0 1.05em;}
+ul,ol{margin:.4em 0 1.05em; padding-left:1.5em;}
+li{margin:.4em 0;}
+strong,b{font-weight:700;}
+a{color:var(--link);}
+a:focus-visible,:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.lead{font-size:1.06rem;}
+/* 汎用ボックス */
+.note{background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:1em 1.2em; margin:1.2em 0;}
+.warn{background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:8px; padding:1em 1.2em; margin:1.2em 0;}
+.warn b{color:var(--warn-fg);}
+.key{background:var(--key-bg); border:1px solid var(--key-border); border-radius:8px; padding:1em 1.2em; margin:1.2em 0;}
+.emph{background:linear-gradient(transparent 62%, var(--emph) 62%); font-weight:700;}
+.sec-lead{color:var(--accent); font-weight:700;}
+/* 3カード（レスポンシブ） */
+.cards{display:grid; grid-template-columns:repeat(3,1fr); gap:.8em; margin:1em 0;}
+.cards>div{background:var(--surface2); border-radius:8px; padding:1em;}
+.cards .n{display:block; font-weight:700; color:var(--accent); font-size:1.05rem; margin-bottom:.35em;}
+@media (max-width:640px){ .cards{grid-template-columns:1fr;} }
+/* 表（モバイルは横スクロール） */
+.table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1em 0;}
+table{width:100%; border-collapse:collapse; font-size:.94rem; min-width:32em;}
+th,td{border:1px solid var(--border); padding:.6em .7em; vertical-align:top; text-align:left;}
+th{background:var(--accent); color:var(--on-accent); font-weight:600;}
+tr:nth-child(even) td{background:var(--surface);}
+/* 優先度ラベル */
+.pill{display:inline-block; font-size:.72rem; font-weight:700; padding:.12em .6em; border-radius:11px; color:#fff; white-space:nowrap;}
+.p-high{background:var(--p-high);} .p-mid{background:var(--p-mid);} .p-low{background:var(--p-low);}
+/* チェックリスト */
+ol.check{list-style:none; padding-left:0;}
+ol.check li{padding-left:1.7em; position:relative; margin:.55em 0;}
+ol.check li:before{content:"☐"; position:absolute; left:0; top:-.05em; font-size:1.15rem; color:var(--accent);}
+.footer-note{color:var(--fg-muted); font-size:.82rem; line-height:1.75;}
+hr.end{border:none; border-top:1px solid var(--border); margin:3em 0 1em;}
+@media print{ #progress{display:none;} .article{max-width:none;} h2{background:none;} }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<main class="article">
+
+  <header class="cover">
+    <div class="kicker">GRACE TERRA ／ Google集客 テコ入れレポート</div>
+    <h1>「AIで店が選ばれる時代」への対応策</h1>
+    <div class="sub">茶寮 楽書院 ／ TERRAS BAKERY（出屋敷本店）／ TERRAS 2nd（尼崎駅前）</div>
+    <div class="meta">作成日：2026年7月2日 ／ 対象：3店舗の集客担当・運営責任者 ／ 共有先：代表・運営責任者・店舗スタッフ</div>
+  </header>
+
+  <nav class="toc" aria-label="目次">
+    <b>目次</b>
+    <ol>
+      <li><a href="#s1">このレポートの目的</a></li>
+      <li><a href="#s2">いま何が起きているか</a></li>
+      <li><a href="#s3">だから、やることは大きく3つ</a></li>
+      <li><a href="#s4">当社3店舗の「今の状態」でわかったこと</a></li>
+      <li><a href="#s5">【部下への指示】3店舗テコ入れ施策</a></li>
+      <li><a href="#s6">【厳守】口コミでやってはいけないこと</a></li>
+      <li><a href="#s7">進め方・担当・費用</a></li>
+      <li><a href="#s8">代表・上司へのお願い</a></li>
+      <li><a href="#s9">補足：今回調べた主な情報源</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="s1">1. このレポートの目的</h2>
+  <p class="lead">
+    先日話題になった動画（「AI検索の対策をしない店舗は今後お客に見つけてもらえなくなる」という内容）をきっかけに、
+    <b>Googleマップやお店の情報が今どう変わっているのか</b>を、国内・海外の最新情報を集めて調べ直しました。
+    その結果と、<span class="emph">当社3店舗が具体的に何をすべきか</span>を、専門用語をできるだけ使わずにまとめたものです。
+  </p>
+  <div class="note">
+    <b>先にお伝えしたい結論：</b>「対策しないと店がすぐ消える」わけではありません。ただし、
+    <span class="emph">きちんと手を打つ店と、放っておく店で、お客さんに見つけてもらえる差は確実に開いていきます。</span>
+    今からやれば十分間に合いますし、地方（尼崎）の小さなお店ほど、丁寧にやるだけで上位に出やすいのが現状です。
+  </div>
+
+  <h2 id="s2">2. いま何が起きているか（かんたんに）</h2>
+  <ul>
+    <li>お客さんが「近くのカフェ」「尼崎 パン屋」などをスマホで探すとき、そのほとんどが<b>Google（検索とマップ）</b>を使っています。そして<span class="emph">上位に出てくる数店にお客さんが集中</span>します。</li>
+    <li>Googleは今、<b>AIがお店を選んで紹介する仕組み</b>へと進化しつつあります（海外で先に始まっています）。AIは、お店の情報・写真・口コミの中身を読んで「この人にはこの店」と選びます。</li>
+    <li>そのため、<b>情報がそろっていて・新しくて・口コミが充実している店</b>が選ばれやすく、逆に<b>情報が古い・少ない店は表示すらされにくく</b>なっています。</li>
+    <li>この「AIが店を選ぶ・そのまま予約まで手伝う」流れは海外で先に始まっており、日本にも順に入ってくる見込みです。<span class="emph">今から準備しておけば、そのまま有利になります。</span></li>
+  </ul>
+  <div class="note">
+    <b>※むずかしい仕組みの話は不要です。</b>ポイントは3つだけ ——
+    <b>①情報の正確さ・充実</b>／<b>②新しさ（ちゃんと更新している）</b>／<b>③口コミ</b>。この3つが「選ばれるお店」の決め手です。
+  </div>
+
+  <h2 id="s3">3. だから、やることは大きく3つ</h2>
+  <div class="cards">
+    <div><span class="n">① 情報をそろえる</span>営業時間・住所・電話・お店の特徴・メニューを、Googleや各サイトで<b>すべて同じ・最新</b>にする。</div>
+    <div><span class="n">② 動いている店に見せる</span><b>写真を毎週追加</b>・季節のお知らせを投稿・<b>口コミには必ず返信</b>。「生きている店」に見せる。</div>
+    <div><span class="n">③ 口コミの中身を増やす</span>星の数だけでなく<b>「何が良かったか」</b>を書いてもらう。ただし後述のルールは厳守。</div>
+  </div>
+  <p>この3つは、いま主流のGoogleマップ表示にも、これから来るAIの店選びにも<span class="emph">両方に効きます</span>。まず土台を固めるのが一番の近道です。</p>
+
+  <h2 id="s4">4. 当社3店舗の「今の状態」でわかったこと</h2>
+  <p>これは公開情報からの<b>一次チェック</b>です（正式な現状は、Googleの管理画面にログインして確定させ、改めて数字でご報告します）。現時点で次の点がわかりました。</p>
+  <div class="warn">
+    <b>いちばんの課題：営業時間の表記がサイトごとにバラついている可能性があります。</b><br>
+    公式サイトと、グルメサイト（食べログ・ホットペッパー等）で<b>営業時間が違って見える箇所</b>がありました。
+    Googleは「情報がそろっているか」を店の信頼度として見るため、<span class="emph">まず全部の営業時間・住所・電話をそろえること</span>が最優先です。
+  </div>
+  <div class="table-scroll">
+  <table>
+    <tr><th style="width:15%">店舗</th><th>公開情報で見えたこと</th><th>まず確認すべきこと</th></tr>
+    <tr><td><b>① 茶寮 楽書院</b></td><td>ネット予約あり／地図系サイトの評価は良好（一例で5点満点中4.3台）。Instagram・LINEも運用中。</td><td>Google上の口コミ数・評価・写真の枚数・お店の特徴設定</td></tr>
+    <tr><td><b>② TERRAS 本店（出屋敷）</b></td><td>口コミの評判は良好。ただし<b>営業時間の表記がサイトで食い違う</b>箇所あり。</td><td>営業時間の統一／Googleの店情報の充実度</td></tr>
+    <tr><td><b>③ TERRAS 2nd（尼崎駅前）</b></td><td>好意的な口コミ多数。こちらも<b>営業時間の表記ゆれ</b>が見られた。</td><td>営業時間の統一／写真・お知らせの更新状況</td></tr>
+  </table>
+  </div>
+  <div class="note">
+    <b>ここは要注意（正直にお伝えします）：</b>Googleの<b>口コミ件数・評価点・写真の枚数・更新頻度</b>は、
+    <b>「Google上の店情報の管理画面」（無料で使えます。正式名はGoogleビジネスプロフィール）</b>にログインしないと正確に確認できません。
+    そのため、まず最初の作業として「ログインして現状を確認する」を最優先タスクに置いています（次章）。
+  </div>
+
+  <h2 id="s5">5. 【部下への指示】3店舗テコ入れ施策</h2>
+  <p class="sec-lead">優先度：<span class="pill p-high">高</span> すぐ着手 ／ <span class="pill p-mid">中</span> 続けて実施 ／ <span class="pill p-low">低</span> 余力で</p>
+
+  <h3>ステップ0：まず現状を正しく確認する（最優先）</h3>
+  <ol class="check">
+    <li><span class="pill p-high">高</span> 3店舗それぞれ、Googleの店情報の管理画面にログインし、<b>今の営業時間・特徴・メニュー・写真の枚数・口コミ数と未返信の数</b>を一覧に書き出す。</li>
+    <li><span class="pill p-high">高</span> Google／食べログ／ホットペッパー／自社サイトの<b>営業時間・住所・電話をすべて見比べ</b>、違っている箇所をリスト化する。</li>
+  </ol>
+
+  <h3>ステップ1：情報をそろえる・埋める（土台）</h3>
+  <ol class="check">
+    <li><span class="pill p-high">高</span> 見つかった<b>営業時間・住所・電話の食い違いを、正しい内容に全部そろえる</b>（臨時休業・祝日も反映）。</li>
+    <li><span class="pill p-high">高</span> Googleの<b>「店のジャンル（カテゴリ）」を正しく設定</b>（楽書院＝和カフェ／茶寮系、TERRAS2店＝ベーカリー＋カフェ）。</li>
+    <li><span class="pill p-high">高</span> <b>お店の特徴（チェック項目）をできる限り埋める</b>：静かな空間／デート向き／子連れOK／おひとりさま歓迎／テイクアウト可／Wi-Fi／バリアフリー／モーニング など。AIはここを見てお客さんに勧めます。</li>
+    <li><span class="pill p-mid">中</span> Googleに<b>メニューを写真・名前・値段つきで登録</b>する。空欄や古い内容だとAIの紹介から外れます。</li>
+    <li><span class="pill p-mid">中</span> お店の紹介文を、<b>短い見出し＋箇条書き</b>で読みやすく書き直す。</li>
+  </ol>
+
+  <h3>ステップ2：「動いている店」に見せ続ける（毎週の習慣に）</h3>
+  <ol class="check">
+    <li><span class="pill p-high">高</span> <b>写真を毎週1〜2枚追加</b>（新作・季節メニュー・店内・外観・盛り付け）。カフェ・パンは写真が来店の決め手です。</li>
+    <li><span class="pill p-mid">中</span> <b>季節商品やイベントのお知らせを定期投稿</b>する。更新が止まると表示されにくくなります（目安：1か月以上の放置はNG）。</li>
+    <li><span class="pill p-high">高</span> <b>口コミには全部返信</b>する（良い口コミにもお礼を）。丁寧な返信は評価と表示に効きます。</li>
+  </ol>
+
+  <h3>ステップ3：口コミの「中身」を増やす</h3>
+  <ol class="check">
+    <li><span class="pill p-high">高</span> お客さんに、<b>「何が良かったか」を具体的に書いてもらえる声かけ・案内</b>を用意する（例：「静かで落ち着けた」「〇〇が美味しかった」等を思い出してもらう一言）。AIは口コミの“中身”を読んで店を選びます。</li>
+    <li><span class="pill p-low">低</span> 良い口コミの内容を、お店の紹介文や特徴タグにも反映させる。</li>
+  </ol>
+
+  <h3>ステップ4：これから来る「AI・予約」への先回り（余力で）</h3>
+  <ol class="check">
+    <li><span class="pill p-mid">中</span> 自社サイトに、<b>メニュー・値段・アクセスを正確に載せる</b>（AIは公式サイトの情報を信頼して引用します）。</li>
+    <li><span class="pill p-mid">中</span> ネット予約サービスの導入を検討する（AIが「そのまま予約」まで案内する流れが海外で始まっているため）。<b>※日本での対応状況・手数料は要確認（下記6章）。</b></li>
+    <li><span class="pill p-low">低</span> 地域の情報サイト・ブログ・SNSでお店の名前が出る機会を増やす。</li>
+  </ol>
+
+  <h2 id="s6">6. 【厳守】口コミでやってはいけないこと</h2>
+  <p>2026年からGoogleのルールが厳しくなり、違反すると<b>口コミが消される・お店の評価が下がる</b>おそれがあります。次は絶対に行わないでください。</p>
+  <div class="warn">
+    <ul>
+      <li><b>店内のタブレットや端末で口コミを書かせる</b>（共有端末での投稿）</li>
+      <li><b>スタッフの名前を書くようお願いする／従業員に口コミのノルマを課す</b></li>
+      <li><b>割引・プレゼント・ポイントと引き換えに口コミを依頼する</b></li>
+      <li><b>悪い評価を書きそうな人を口コミから外そうとする</b></li>
+    </ul>
+    <b>OKなのは</b>：見返り（特典）なしで、率直な感想の投稿を「お願いする」ことだけです。
+  </div>
+  <div class="note">
+    <b>現場向け・迷わない線引き：</b><br>
+    ◯ OK：お会計・お見送りのときに口頭で「よろしければ、今日のご感想をGoogleの口コミにいただけると励みになります」とお願いする／テーブルにQRコードやカードを<b>置いておく</b>（お客さまがご自分のスマホで、自由に書く）。<br>
+    ✕ NG：店の共有タブレットで書いてもらう／「スタッフの〇〇の名前を書いて」と頼む／「口コミで割引」など特典と交換する／良い評価をくれそうな人だけに頼む。<br>
+    <b>合言葉は「ご自分のスマホで・見返りなしで・自由に」書いていただくこと。</b>
+  </div>
+
+  <h2 id="s7">7. 進め方・担当・費用</h2>
+  <div class="table-scroll">
+  <table>
+    <tr><th style="width:26%">作業</th><th style="width:34%">担当（案）</th><th>目安</th></tr>
+    <tr><td>ステップ0：現状確認</td><td>店舗運営責任者＋本部サポート</td><td>まず今週中</td></tr>
+    <tr><td>ステップ1：情報の統一・充実</td><td>本部サポート＋各店</td><td>2週間以内</td></tr>
+    <tr><td>ステップ2：写真・投稿・返信</td><td>各店（担当を1名決める）</td><td>毎週の習慣化</td></tr>
+    <tr><td>ステップ3：口コミの声かけ</td><td>各店フロア</td><td>随時</td></tr>
+    <tr><td>ステップ4：サイト・予約の先回り</td><td>本部＋外部（必要に応じ）</td><td>1〜2か月で検討</td></tr>
+  </table>
+  </div>
+  <p class="footer-note">※「本部サポート」＝本部の集客担当（窓口を1名お決めください）。スケジュールは<b>本レポートの共有・編集権限の付与後</b>を起点とします。</p>
+  <div class="note">
+    <b>費用について：</b>ステップ0〜3（店情報の整備・写真・投稿・口コミ返信）は<span class="emph">Googleの無料機能で、金銭的な追加費用はかかりません</span>。金銭コストが発生しうるのは<b>ステップ4のネット予約サービスのみ</b>（費用・手数料は別途調べてご提案します）。<br>
+    <b>手間（工数）の目安：</b>写真の追加・投稿・口コミ返信は<b>1店あたり週15〜20分ほど・担当1名</b>で回せます。かかるのはお金ではなく「続ける手間」です。
+  </div>
+  <div class="warn">
+    <b>いちばん多い失敗は「最初だけやって、続かない」ことです。</b>写真や投稿を1〜2か月放置すると、Googleからは「動きが止まった店」に見え、<span class="emph">やる前よりかえって表示されにくくなります</span>。これを防ぐために——
+    <ul>
+      <li>各店で<b>更新担当を1名固定</b>する（できれば代理も1名）。</li>
+      <li><b>投稿ネタを前もってストック</b>（季節メニューの写真などをまとめ撮り）。</li>
+      <li><b>本部が月1回、3店の更新状況をチェック</b>して声かけする。</li>
+    </ul>
+  </div>
+  <div class="key">
+    <b>成功のコツ：</b>あれもこれもより、<span class="emph">「営業時間をそろえる」「毎週写真を足す」「口コミに返信する」の3つを止めずに続ける</span>ことが、いちばん効きます。まずはこの3つから。
+  </div>
+
+  <h2 id="s8">8. 代表・上司へのお願い（ご判断いただきたい点）</h2>
+  <ol>
+    <li><b>Googleの店情報管理画面へのアクセス権限</b>の整理をお願いします（誰が編集を担当するか。ステップ0・1を進めるために必要です）。</li>
+    <li><b>ネット予約サービスの導入検討の可否</b>（費用・手数料を調べたうえで、改めてご提案します）。</li>
+  </ol>
+
+  <h2 id="s9">9. 補足：今回調べた主な情報源</h2>
+  <p class="footer-note">
+    Google公式発表（マップへのAI搭載「Ask Maps」＝現在は米国・インド先行、日本は未提供）／Googleの口コミルール改定（2026年）／海外のローカル検索専門メディア（Sterling Sky・Whitespark・BrightLocal 他）／国内のGoogleマップ・お店情報の最新解説記事 等。
+    数値の一部（AI経由の集客量、予約サービスの日本での対応・手数料）は今後さらに裏取りが必要な項目です。過度な断定は避け、確実な部分から着手する方針でまとめています。
+  </p>
+
+  <hr class="end">
+  <p class="footer-note" style="text-align:right;">作成：PHANTOM LEGION ／ 2026年7月2日 — 以上 —</p>
+
+</main>
+
+<script>
+/* 読了進捗バー（軽量・依存なし） */
+(function(){
+  var bar=document.getElementById('progress');
+  function upd(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    bar.style.width=pct+'%';
+  }
+  document.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd); upd();
+})();
+</script>
+</body>
+</html>
