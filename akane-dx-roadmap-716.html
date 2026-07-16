@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>DX推進ロードマップ ― 社会福祉法人あかね</title>
+<style>
+  :root{
+    --bg:#f4f1ea;
+    --ink:#23282e;
+    --sub:#5b6470;
+    --accent:#1f6f6b;      /* ティール */
+    --accent2:#c9702f;     /* オレンジ */
+    --card:#ffffff;
+    --line:#e2ddd2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;background:#2a2f36;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+    color:var(--ink);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  #deck{width:100vw;height:100vh;position:relative;}
+  .slide{
+    position:absolute;inset:0;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    padding:7vh 8vw;
+    background:var(--bg);
+    opacity:0;
+    transition:opacity .35s ease;
+  }
+  .slide.active{display:flex;opacity:1;}
+  .kicker{
+    font-size:1.5vw;letter-spacing:.16em;color:var(--accent);
+    font-weight:700;margin-bottom:2.4vh;
+  }
+  h1{font-size:5.6vw;line-height:1.22;font-weight:800;letter-spacing:.01em;}
+  h2{font-size:3.7vw;line-height:1.32;font-weight:800;margin-bottom:3vh;}
+  .lead{font-size:2vw;line-height:1.65;color:var(--sub);font-weight:600;margin-bottom:2.5vh;}
+  .big{font-size:2.8vw;line-height:1.55;font-weight:700;}
+  .note{margin-top:2.6vh;font-size:1.75vw;color:var(--sub);line-height:1.65;font-weight:500;}
+  .accent{color:var(--accent);}
+  .accent2{color:var(--accent2);}
+  .mark{background:linear-gradient(transparent 60%, #f4d9a8 60%);padding:0 .12em;font-weight:800;}
+
+  /* 表紙 */
+  .cover .bar{width:5vw;height:.8vh;background:var(--accent2);border-radius:4px;margin-bottom:3vh;}
+  .cover h1{font-size:6.4vw;}
+  .cover .sub{font-size:2.3vw;color:var(--sub);font-weight:700;margin-top:2.5vh;line-height:1.5;}
+  .cover .org{margin-top:6vh;font-size:1.8vw;font-weight:700;line-height:1.7;}
+  .cover .org span{color:var(--sub);font-weight:600;}
+
+  /* 2カラム（参照踏襲） */
+  .two{display:flex;gap:2.6vw;margin-top:1.5vh;}
+  .col{flex:1;background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:3vh 2.4vw;box-shadow:0 8px 30px rgba(0,0,0,.05);}
+  .col .tag{font-size:1.7vw;font-weight:800;margin-bottom:1.4vh;line-height:1.3;}
+  .col.a1 .tag{color:var(--accent);}
+  .col.a2 .tag{color:var(--accent2);}
+  .col .tag small{display:block;font-size:1.2vw;color:var(--sub);font-weight:600;margin-top:.4vh;}
+  .col ul{list-style:none;}
+  .col li{font-size:1.7vw;line-height:1.45;padding:.9vh 0 .9vh 1.5vw;position:relative;color:var(--ink);font-weight:600;}
+  .col li::before{content:"";position:absolute;left:0;top:2.1vh;width:.6vw;height:.6vw;border-radius:50%;background:var(--accent);}
+  .col.a2 li::before{background:var(--accent2);}
+
+  /* 3本柱 */
+  .three{display:flex;gap:2.2vw;margin-top:1vh;}
+  .three .p{flex:1;background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:3vh 1.9vw;box-shadow:0 8px 30px rgba(0,0,0,.05);}
+  .three .p .pn{font-size:1.4vw;font-weight:800;color:var(--accent2);letter-spacing:.08em;margin-bottom:1.4vh;}
+  .three .p .pt{font-size:2vw;font-weight:800;line-height:1.35;margin-bottom:1.4vh;}
+  .three .p .pd{font-size:1.5vw;line-height:1.6;color:var(--sub);font-weight:500;}
+
+  /* 帯 */
+  .band{margin-top:3vh;background:#f7ead9;border-radius:14px;padding:2.2vh 2.6vw;
+    font-size:1.9vw;font-weight:800;color:#8f5220;line-height:1.5;}
+  .band .accent{color:var(--accent);}
+
+  /* 移行リミット */
+  .limit{display:flex;flex-direction:column;gap:1.5vh;margin-top:1.5vh;}
+  .lrow{display:flex;justify-content:space-between;align-items:center;gap:2vw;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:2.1vh 2.6vw;box-shadow:0 6px 22px rgba(0,0,0,.04);}
+  .lrow .lw{font-size:1.9vw;font-weight:800;line-height:1.3;}
+  .lrow .lw small{display:block;font-size:1.3vw;color:var(--sub);font-weight:600;margin-top:.6vh;line-height:1.5;}
+  .lrow .ld{font-size:1.9vw;font-weight:800;color:var(--accent);white-space:nowrap;}
+  .lrow.stop{background:#f7ead9;border:2px solid var(--accent2);}
+  .lrow.stop .ld{color:var(--accent2);}
+  .done{display:inline-block;font-size:1.1vw;font-weight:800;color:#fff;background:var(--accent);border-radius:6px;padding:.3vh .8vw;margin-left:.6vw;}
+  .todo{display:inline-block;font-size:1.4vw;font-weight:800;color:var(--accent2);border:2px dashed var(--accent2);border-radius:8px;padding:.5vh 1.1vw;}
+
+  /* 4象限 */
+  .quad{display:grid;grid-template-columns:1fr 1fr;gap:1.8vh 2.2vw;margin-top:1.5vh;}
+  .qc{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:2.4vh 2.2vw;box-shadow:0 6px 22px rgba(0,0,0,.04);}
+  .qc .qt{font-size:2vw;font-weight:800;margin-bottom:1vh;}
+  .qc .qd{font-size:1.5vw;line-height:1.6;color:var(--sub);font-weight:500;}
+
+  /* 自社アプリ タイムライン */
+  .apps{display:flex;flex-direction:column;gap:1.6vh;margin-top:1vh;}
+  .arow{display:flex;align-items:center;gap:2vw;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:2vh 2.4vw;box-shadow:0 6px 22px rgba(0,0,0,.04);}
+  .arow .ph{flex:0 0 auto;width:11vw;text-align:center;font-size:1.4vw;font-weight:800;color:#fff;
+    background:var(--accent);border-radius:22px;padding:1vh 0;line-height:1.3;}
+  .arow.v2 .ph{background:var(--accent2);}
+  .arow.kt .ph{background:#6b7686;}
+  .arow .ab{font-size:1.8vw;font-weight:800;line-height:1.4;}
+  .arow .ab small{display:block;font-size:1.35vw;color:var(--sub);font-weight:600;margin-top:.5vh;line-height:1.5;}
+
+  /* STEP */
+  .steps{display:flex;align-items:stretch;gap:1.2vw;margin-top:1.5vh;}
+  .stp{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:2.6vh 1.7vw;}
+  .stp .sn{font-size:1.4vw;font-weight:800;color:var(--accent2);letter-spacing:.08em;margin-bottom:1.2vh;}
+  .stp .st{font-size:1.95vw;font-weight:800;line-height:1.3;margin-bottom:1vh;}
+  .stp .sw{display:inline-block;font-size:1.4vw;font-weight:800;color:var(--accent);background:#e6efe c;
+    background:#e6efec;border-radius:8px;padding:.5vh 1.2vw;margin-bottom:1.4vh;}
+  .stp .sd{font-size:1.5vw;line-height:1.6;color:var(--sub);font-weight:500;}
+  .schev{display:flex;align-items:center;font-size:2.4vw;color:#c7c4bb;font-weight:800;}
+
+  /* 問い合わせ */
+  .contact{margin-top:2.4vh;text-align:center;}
+  .contact .ct{font-size:1.7vw;font-weight:700;}
+  .contact .cb{font-size:2.2vw;font-weight:800;margin-top:.6vh;}
+  .contact .cb small{font-size:1.4vw;color:var(--sub);font-weight:600;}
+
+  #bar{position:fixed;top:0;left:0;height:6px;background:var(--accent);z-index:20;transition:width .35s;}
+  #hud{position:fixed;bottom:2.4vh;right:2.6vw;z-index:20;display:flex;align-items:center;gap:1.2vw;color:#cfd4da;font-size:1.4vw;}
+  #hud button{background:rgba(255,255,255,.12);border:none;color:#fff;width:3.4vw;height:3.4vw;border-radius:50%;font-size:1.6vw;cursor:pointer;}
+  #hud button:hover{background:rgba(255,255,255,.28);}
+  .hint{position:fixed;bottom:2.4vh;left:2.6vw;color:#8a919b;font-size:1.2vw;z-index:20;}
+
+  @media (max-width:820px){
+    .two,.three,.steps{flex-direction:column;}
+    .quad{grid-template-columns:1fr;}
+    h1{font-size:9vw;} h2{font-size:6.4vw;} .cover h1{font-size:10vw;}
+    .lead,.big{font-size:4.6vw;}
+    .col .tag,.three .p .pt,.qc .qt,.arow .ab,.stp .st{font-size:4.6vw;}
+    .col li,.three .p .pd,.qc .qd,.note{font-size:4vw;}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="deck">
+
+  <!-- 1 表紙 -->
+  <section class="slide cover active">
+    <div class="bar"></div>
+    <h1>DX推進<br>ロードマップ</h1>
+    <div class="sub">新しい業務環境への移行と、これからのあかね</div>
+    <div class="org">社会福祉法人あかね<br><span>情報システム部 ／ DX推進プロジェクト</span></div>
+  </section>
+
+  <!-- 2 なぜ変えるのか -->
+  <section class="slide">
+    <div class="kicker">WHY ― なぜ変えるのか</div>
+    <h2>なぜ今、慣れたツールを<span class="mark">変える</span>のか</h2>
+    <div class="three">
+      <div class="p">
+        <div class="pn">01</div>
+        <div class="pt">感覚経営から<br>「指標経営」へ</div>
+        <div class="pd">現場の勘と経験は、あかねの財産。そこに数字の裏付けを加え、誰が見ても状況がわかる職場にします。</div>
+      </div>
+      <div class="p">
+        <div class="pn">02</div>
+        <div class="pt">眠っている<br>「数字」を活かす</div>
+        <div class="pd">日々の業務で生まれる記録が、今は活かしきれていません。これを改善に使えるデータへ変えます。</div>
+      </div>
+      <div class="p">
+        <div class="pn">03</div>
+        <div class="pt">AIで空いた<br>時間を、お客様へ</div>
+        <div class="pd">事務作業をAIで減らし、人にしかできないケアに向き合う時間を増やす。それが本当の目的です。</div>
+      </div>
+    </div>
+    <div class="band">ツールを変えることは目的ではありません。<span class="accent">あかねの介護を進化させるための「手段」</span>です。</div>
+  </section>
+
+  <!-- 3 AIが変えた前提 -->
+  <section class="slide">
+    <div class="kicker">WHY ― 自分たちで作る意味</div>
+    <h2>AIが「自分たちで作る」を<span class="accent2">現実</span>にした</h2>
+    <div class="two">
+      <div class="col a2">
+        <div class="tag">これまで</div>
+        <ul>
+          <li>オリジナル開発は 高額・長期間・業者頼み</li>
+          <li>だから既製パッケージを買い、"業務をシステムに合わせて" きた</li>
+        </ul>
+      </div>
+      <div class="col a1">
+        <div class="tag">いま</div>
+        <ul>
+          <li>AIで、早く・安く、自分たちの業務に合わせて作れる</li>
+          <li>"システムを業務に合わせられる" 時代へ</li>
+          <li>結局、自分たちに合ったものが 一番使いやすい</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 体制 -->
+  <section class="slide">
+    <div class="kicker">体制 ― 本気で進めるために</div>
+    <h2>本気で進めるための<span class="accent">体制</span>をつくります</h2>
+    <div class="two">
+      <div class="col a1">
+        <div class="tag">人を迎える</div>
+        <ul>
+          <li>外部から デジタル推進責任者を招聘</li>
+          <li>さらに DX担当を新たに採用</li>
+          <li>片手間ではなく、専任でDXを前へ進める</li>
+        </ul>
+      </div>
+      <div class="col a1">
+        <div class="tag">人を育てる</div>
+        <ul>
+          <li>一部の人だけのDXにはしない</li>
+          <li>現場の職員一人ひとりが、AIを使って改善を生み出せるように育てる</li>
+        </ul>
+      </div>
+    </div>
+    <div class="band">目指すのは「一部の人のDX」ではなく <span class="accent">「現場みんなのDX」</span>です。</div>
+  </section>
+
+  <!-- 5 全体像 -->
+  <section class="slide">
+    <div class="kicker">全体像 ― 新しい環境の姿</div>
+    <h2>新しい環境は、<span class="accent">2つ</span>に役割を分けます</h2>
+    <div class="lead">単なる「置き換え」ではなく、業務の特性に応じて最適なツールへ整理・統合します。</div>
+    <div class="two">
+      <div class="col a1">
+        <div class="tag">Google Workspace<small>一般的なグループウェア機能</small></div>
+        <ul>
+          <li>メール（社内外の連絡）</li>
+          <li>スケジュール（個人・施設の予定）</li>
+          <li>ファイル共有（マニュアル・様式）</li>
+          <li>職員間の連絡（チャット）</li>
+        </ul>
+      </div>
+      <div class="col a2">
+        <div class="tag">自社アプリ<small>あかね独自の運用が必要な業務</small></div>
+        <ul>
+          <li>申請・承認（ワークフロー）</li>
+          <li>提出状況の確認・各種お知らせ</li>
+          <li>各種管理台帳</li>
+          <li>勤怠（打刻・申請・承認）</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 移行リミット -->
+  <section class="slide">
+    <div class="kicker">お願い ― 期限を区切ります</div>
+    <h2>切り替えの<span class="accent2">期限</span>を、はっきり決めます</h2>
+    <div class="lead">旧環境をだらだら併用しません。期限を区切って、みんなで一斉に新環境へ移ります。</div>
+    <div class="limit">
+      <div class="lrow">
+        <div class="lw">Google Workspace への移行（メール・予定・会議・連絡）<small>メール 7/12 移行済み ／ 会議：Zoom→Meet ／ 連絡：Teams→Chat ／ 予定：カレンダー。いずれも 7月中に完了。</small></div>
+        <div class="ld">7月中に完了<span class="done">一部完了</span></div>
+      </div>
+      <div class="lrow stop">
+        <div class="lw">サイボウズ（現グループウェア）の利用停止<small>この日以降、サイボウズの更新は停止します。新環境へ切り替えてください。</small></div>
+        <div class="ld"><span class="todo">停止日：確定待ち</span></div>
+      </div>
+      <div class="lrow">
+        <div class="lw">「あっとわーく」（請求）→ 請求管理システム<small>新システムを検証のうえ順次切り替え。</small></div>
+        <div class="ld">9月〜 順次</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 Workspaceの使い方 -->
+  <section class="slide">
+    <div class="kicker">使い方① ― Google Workspace</div>
+    <h2>Google Workspace の<span class="accent">主な機能</span>と運用ルール</h2>
+    <div class="quad">
+      <div class="qc"><div class="qt">Gmail</div><div class="qd">会社のメール送受信。個人メールだけでなく、共有メールも用途に応じて Google グループで一元管理します。</div></div>
+      <div class="qc"><div class="qt">カレンダー ＆ Meet</div><div class="qd"><span class="accent2">オンライン会議は Zoom から Meet へ移行。</span>個人・施設・会議予定は共有カレンダーで管理します。</div></div>
+      <div class="qc"><div class="qt">ドライブ</div><div class="qd">規程・様式・マニュアルの管理。個人のマイドライブではなく、法人管理の「共有ドライブ」を基本に運用します。</div></div>
+      <div class="qc"><div class="qt">Chat</div><div class="qd"><span class="accent2">Teams から移行。</span>職員間・施設別のやり取りに。メールより迅速な連絡や、移行期間中の問い合わせに活用します。</div></div>
+    </div>
+  </section>
+
+  <!-- 8 自社アプリ全体 -->
+  <section class="slide">
+    <div class="kicker">使い方② ― 自社アプリ</div>
+    <h2>自社アプリは<span class="accent2">「AKANE PORTAL」</span>を入り口に、順次ひろがります</h2>
+    <div class="apps">
+      <div class="arow"><div class="ph">第1弾<br>7〜8月</div><div class="ab">AKANE PORTAL（統合ポータル）／ Recruit-hub（採用管理）<small>お知らせ・各種申請・実績報告・決裁ワークフロー・人事連携。法人内すべての業務の入り口になります。</small></div></div>
+      <div class="arow v2"><div class="ph">第2弾<br>9月〜</div><div class="ab">請求管理システム ／ 事故報告書作成システム<small>「あっとわーく」に代わる請求管理。事故報告は音声入力＆自動作成で現場の負担を軽減（現在検証中）。</small></div></div>
+      <div class="arow kt"><div class="ph">勤怠<br>先行導入中</div><div class="ab">勤怠管理システム（AKANE PORTAL に統合）<small>打刻・申請・承認をポータルから一本化。尼崎エリア・「杣緑」で先行導入・検証中です。</small></div></div>
+    </div>
+  </section>
+
+  <!-- 9 スケジュール -->
+  <section class="slide">
+    <div class="kicker">進め方 ― 安全に、確実に</div>
+    <h2>段階的な導入スケジュールで、<span class="accent">安全</span>に移行します</h2>
+    <div class="steps">
+      <div class="stp"><div class="sn">STEP 1</div><div class="st">各施設での説明会</div><div class="sw">8月中</div><div class="sd">各施設にて、新システムの使い方に関する説明会を実施します。</div></div>
+      <div class="schev">›</div>
+      <div class="stp"><div class="sn">STEP 2</div><div class="st">利用開始</div><div class="sw">9月以降</div><div class="sd">全施設で、新システムでの打刻・申請などの利用を開始します。</div></div>
+      <div class="schev">›</div>
+      <div class="stp"><div class="sn">STEP 3</div><div class="st">並行稼働と完全移行</div><div class="sw">開始後 1〜2ヶ月</div><div class="sd">旧システムと並行稼働し、問題がないことを確認後、新システムへ完全移行します。</div></div>
+    </div>
+  </section>
+
+  <!-- 10 正直に -->
+  <section class="slide">
+    <div class="kicker">正直に、お伝えします</div>
+    <h2>最初は不便かもしれません。<br>だからこそ、<span class="accent">一緒に育てて</span>ほしい</h2>
+    <div class="big">サイボウズは、長年かけて作り込まれた完成度の高いツールです。今の自社システムは、<span class="accent2">正直まだ及ばない部分があります。</span></div>
+    <div class="big" style="margin-top:2.6vh;"><span class="mark">でも、それは "今" の話。</span></div>
+    <div class="note">皆さんの「ここが使いにくい」「こうしてほしい」を吸収して、使い勝手も機能も、これから伸ばしていきます。AIの進歩に合わせて、進化のスピードはどんどん上がります。</div>
+    <div class="band" style="margin-top:2.6vh;">お願い：不便に感じた場面こそ、遠慮なく声を聞かせてください。皆さんの声で良くなる、"一緒に育てるシステム" です。</div>
+  </section>
+
+  <!-- 11 まとめ -->
+  <section class="slide">
+    <div class="kicker">まとめ ― 日常的にご確認ください</div>
+    <h2>日々の業務では、この<span class="accent">2つ</span>を毎日ご確認ください</h2>
+    <div class="two">
+      <div class="col a1">
+        <div class="tag">Google Workspace で</div>
+        <ul>
+          <li>Gmail：会社メールの確認</li>
+          <li>カレンダー：予定の確認</li>
+          <li>ドライブ：資料・様式の確認</li>
+          <li>Chat：職員間の連絡・案内</li>
+        </ul>
+      </div>
+      <div class="col a2">
+        <div class="tag">自社アプリ で</div>
+        <ul>
+          <li>AKANE PORTAL：お知らせ・申請</li>
+          <li>提出依頼の確認</li>
+          <li>勤怠の確認・打刻</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">※ 過去のサイボウズ資料は、必要に応じて Google ドライブで保管します。／ ※ 各システムの詳しい操作方法や運用ルールは、順次ご案内します。</div>
+    <div class="contact"><div class="ct">ご不明点は情報システム部へ</div><div class="cb">情報システム部 <small>（Chat または Gmail にてご連絡ください）</small></div></div>
+  </section>
+
+</div>
+
+<div id="hud">
+  <button onclick="go(-1)">‹</button>
+  <span id="count">1 / 11</span>
+  <button onclick="go(1)">›</button>
+</div>
+<div class="hint" id="hint">← → キーでめくれます　/　F でフルスクリーン</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const bar=document.getElementById('bar');
+  const count=document.getElementById('count');
+  let i=0;
+  function show(n){
+    slides[i].classList.remove('active');
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides[i].classList.add('active');
+    bar.style.width=((i+1)/slides.length*100)+'%';
+    count.textContent=(i+1)+' / '+slides.length;
+    document.getElementById('hint').style.display=(i===0)?'block':'none';
+  }
+  function go(d){show(i+d);}
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')go(1);
+    else if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);
+    else if(e.key==='Home')show(0);
+    else if(e.key==='End')show(slides.length-1);
+    else if(e.key.toLowerCase()==='f'){
+      if(!document.fullscreenElement)document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+  document.getElementById('deck').addEventListener('click',e=>{
+    if(e.target.closest('#hud'))return;
+    const x=e.clientX/window.innerWidth;
+    go(x<0.28?-1:1);
+  });
+  function fromHash(){const m=parseInt(location.hash.replace('#',''),10);if(!isNaN(m))show(m-1);}
+  window.addEventListener('hashchange',fromHash);
+  show(0);fromHash();
+</script>
+</body>
+</html>
